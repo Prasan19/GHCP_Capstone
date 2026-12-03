@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Leave Requests</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="container">
+    <h1>My Leave Requests</h1>
+
+    <p><a th:href="@{/leave-requests/new}" class="button">New Leave Request</a></p>
+
+    <p th:if="${#lists.isEmpty(leaveRequests)}">No leave requests found.</p>
+
+    <table th:if="${!#lists.isEmpty(leaveRequests)}">
+        <thead>
+        <tr>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Submitted</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="request : ${leaveRequests}">
+            <td th:text="${request.startDate}"></td>
+            <td th:text="${request.endDate}"></td>
+            <td th:text="${request.reason}"></td>
+            <td>
+                <span th:if="${request.status.name() == 'PENDING'}" class="status pending">Pending</span>
+                <span th:if="${request.status.name() == 'APPROVED'}" class="status approved">Approved</span>
+                <span th:if="${request.status.name() == 'REJECTED'}" class="status rejected">Rejected</span>
+            </td>
+            <td th:text="${#temporals.format(request.submittedAt, 'yyyy-MM-dd HH:mm')}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit" class="secondary">Logout</button>
+    </form>
+</main>
+</body>
+</html>
