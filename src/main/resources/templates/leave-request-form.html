@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Leave Request</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="container">
+    <h1>Submit Leave Request</h1>
+
+    <p th:if="${errorMessage}" th:text="${errorMessage}" class="error"></p>
+
+    <form th:action="@{/leave-requests}" method="post" class="form-card">
+        <label for="startDate">Start date</label>
+        <input id="startDate" name="startDate" type="date" required>
+
+        <label for="endDate">End date</label>
+        <input id="endDate" name="endDate" type="date" required>
+
+        <label for="reason">Reason</label>
+        <textarea id="reason" name="reason" rows="4" required></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p><a th:href="@{/}">Back to my leave requests</a></p>
+</main>
+</body>
+</html>
