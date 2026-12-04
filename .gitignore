@@ -1,0 +1,14 @@
+# Maven build output
+target/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Java compiled files
+*.class
+
+# IDE files
+.idea/
+.vscode/
